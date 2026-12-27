@@ -30,7 +30,7 @@ export function ShowroomPage() {
   const [carId, setCarId] = useState(initialId);
   const selectedCar = useMemo(() => cars.find((c) => c.id === carId) || cars[0], [cars, carId]);
 
-  const [paintColor, setPaintColor] = useState('#11141b');
+  const [paintColor, setPaintColor] = useState('#b8c2cf');
   const [paintFinish, setPaintFinish] = useState<PaintFinish>('metallic');
   const [wheelType, setWheelType] = useState('turbine-21');
   const [seatColor, setSeatColor] = useState('#181c24');
@@ -42,6 +42,13 @@ export function ShowroomPage() {
   const [soundOn, setSoundOn] = useState(false);
   const [mode2d, setMode2d] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (selectedCar?.colors?.[0]) {
+      setPaintColor(selectedCar.colors[0].hex);
+      setPaintFinish(selectedCar.colors[0].finish);
+    }
+  }, [selectedCar?.id]);
 
   useEffect(() => {
     recordPageView('showroom', carId);
@@ -88,7 +95,7 @@ export function ShowroomPage() {
   ];
 
   return (
-    <div className="min-h-[100dvh] pt-20 pb-24 lg:pb-10 px-3 sm:px-6 lg:px-8 mx-auto max-w-[1440px]">
+    <div className="min-h-[100dvh] pt-20 pb-28 lg:pb-10 px-3 sm:px-6 lg:px-8 mx-auto max-w-[1440px]">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-4">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-400">
@@ -126,7 +133,7 @@ export function ShowroomPage() {
       {/* Main Split Viewport */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* 3D Canvas Stage */}
-        <div className="lg:col-span-8 xl:col-span-9 relative h-[54dvh] min-h-[340px] lg:h-[72dvh] overflow-hidden rounded-3xl border border-white/12 bg-[#050608] shadow-2xl">
+        <div className="lg:col-span-8 xl:col-span-9 relative h-[46dvh] min-h-[320px] sm:h-[56dvh] lg:h-[72dvh] overflow-hidden rounded-3xl border border-white/12 bg-[#050608] shadow-2xl">
           {mode2d ? (
             <img
               src={interiorView ? '/images/interior-cockpit.jpg' : selectedCar?.imageUrl || '/images/v12-apex.jpg'}
